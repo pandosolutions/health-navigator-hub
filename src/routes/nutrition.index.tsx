@@ -31,7 +31,7 @@ const SECTIONS = [
   },
   {
     to: "/nutrition/ingredient-index",
-    label: "Ingredient Index",
+    label: "Ingredients by Disease",
     tag: "Nutrition facts for your favorite ingredients",
   },
 ] as const;
