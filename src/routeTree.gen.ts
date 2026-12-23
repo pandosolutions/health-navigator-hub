@@ -39,6 +39,8 @@ import { Route as NutritionIngredientIndexRouteImport } from './routes/nutrition
 import { Route as NutritionRecipesRouteImport } from './routes/nutrition.recipes'
 import { Route as OauthConsentRouteImport } from './routes/oauth.consent'
 import { Route as SystemsSystemRouteImport } from './routes/systems.$system'
+import { Route as TherapeuticsByDiseaseIndexRouteImport } from './routes/therapeutics-by-disease.index'
+import { Route as TherapeuticsByDiseaseSlugRouteImport } from './routes/therapeutics-by-disease.$slug'
 import { Route as TopicsSlugRouteImport } from './routes/topics.$slug'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
 import { Route as AuthenticatedHubIndexRouteImport } from './routes/_authenticated/hub.index'
@@ -204,6 +206,18 @@ const SystemsSystemRoute = SystemsSystemRouteImport.update({
   path: '/systems/$system',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TherapeuticsByDiseaseIndexRoute =
+  TherapeuticsByDiseaseIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => TherapeuticsByDiseaseRoute,
+  } as any)
+const TherapeuticsByDiseaseSlugRoute =
+  TherapeuticsByDiseaseSlugRouteImport.update({
+    id: '/$slug',
+    path: '/$slug',
+    getParentRoute: () => TherapeuticsByDiseaseRoute,
+  } as any)
 const TopicsSlugRoute = TopicsSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
@@ -272,7 +286,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/programs': typeof ProgramsRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/therapeutics-by-disease': typeof TherapeuticsByDiseaseRoute
+  '/therapeutics-by-disease': typeof TherapeuticsByDiseaseRouteWithChildren
   '/topics': typeof TopicsRouteWithChildren
   '/verify-email': typeof VerifyEmailRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
@@ -286,11 +300,13 @@ export interface FileRoutesByFullPath {
   '/nutrition/recipes': typeof NutritionRecipesRoute
   '/oauth/consent': typeof OauthConsentRoute
   '/systems/$system': typeof SystemsSystemRoute
+  '/therapeutics-by-disease/$slug': typeof TherapeuticsByDiseaseSlugRoute
   '/topics/$slug': typeof TopicsSlugRoute
   '/consumer-guide/': typeof ConsumerGuideIndexRoute
   '/daily-intake/': typeof DailyIntakeIndexRoute
   '/diseases/': typeof DiseasesIndexRoute
   '/nutrition/': typeof NutritionIndexRoute
+  '/therapeutics-by-disease/': typeof TherapeuticsByDiseaseIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/hub/admin': typeof AuthenticatedHubAdminRoute
   '/hub/health': typeof AuthenticatedHubHealthRoute
@@ -311,7 +327,6 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/programs': typeof ProgramsRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/therapeutics-by-disease': typeof TherapeuticsByDiseaseRoute
   '/topics': typeof TopicsRouteWithChildren
   '/verify-email': typeof VerifyEmailRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
@@ -324,11 +339,13 @@ export interface FileRoutesByTo {
   '/nutrition/recipes': typeof NutritionRecipesRoute
   '/oauth/consent': typeof OauthConsentRoute
   '/systems/$system': typeof SystemsSystemRoute
+  '/therapeutics-by-disease/$slug': typeof TherapeuticsByDiseaseSlugRoute
   '/topics/$slug': typeof TopicsSlugRoute
   '/consumer-guide': typeof ConsumerGuideIndexRoute
   '/daily-intake': typeof DailyIntakeIndexRoute
   '/diseases': typeof DiseasesIndexRoute
   '/nutrition': typeof NutritionIndexRoute
+  '/therapeutics-by-disease': typeof TherapeuticsByDiseaseIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/hub/admin': typeof AuthenticatedHubAdminRoute
   '/hub/health': typeof AuthenticatedHubHealthRoute
@@ -352,7 +369,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/programs': typeof ProgramsRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/therapeutics-by-disease': typeof TherapeuticsByDiseaseRoute
+  '/therapeutics-by-disease': typeof TherapeuticsByDiseaseRouteWithChildren
   '/topics': typeof TopicsRouteWithChildren
   '/verify-email': typeof VerifyEmailRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
@@ -366,11 +383,13 @@ export interface FileRoutesById {
   '/nutrition/recipes': typeof NutritionRecipesRoute
   '/oauth/consent': typeof OauthConsentRoute
   '/systems/$system': typeof SystemsSystemRoute
+  '/therapeutics-by-disease/$slug': typeof TherapeuticsByDiseaseSlugRoute
   '/topics/$slug': typeof TopicsSlugRoute
   '/consumer-guide/': typeof ConsumerGuideIndexRoute
   '/daily-intake/': typeof DailyIntakeIndexRoute
   '/diseases/': typeof DiseasesIndexRoute
   '/nutrition/': typeof NutritionIndexRoute
+  '/therapeutics-by-disease/': typeof TherapeuticsByDiseaseIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/_authenticated/hub/admin': typeof AuthenticatedHubAdminRoute
   '/_authenticated/hub/health': typeof AuthenticatedHubHealthRoute
@@ -409,11 +428,13 @@ export interface FileRouteTypes {
     | '/nutrition/recipes'
     | '/oauth/consent'
     | '/systems/$system'
+    | '/therapeutics-by-disease/$slug'
     | '/topics/$slug'
     | '/consumer-guide/'
     | '/daily-intake/'
     | '/diseases/'
     | '/nutrition/'
+    | '/therapeutics-by-disease/'
     | '/.mcp/invoke-tool/$tool'
     | '/hub/admin'
     | '/hub/health'
@@ -434,7 +455,6 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/programs'
     | '/reset-password'
-    | '/therapeutics-by-disease'
     | '/topics'
     | '/verify-email'
     | '/.mcp/list-tools'
@@ -447,11 +467,13 @@ export interface FileRouteTypes {
     | '/nutrition/recipes'
     | '/oauth/consent'
     | '/systems/$system'
+    | '/therapeutics-by-disease/$slug'
     | '/topics/$slug'
     | '/consumer-guide'
     | '/daily-intake'
     | '/diseases'
     | '/nutrition'
+    | '/therapeutics-by-disease'
     | '/.mcp/invoke-tool/$tool'
     | '/hub/admin'
     | '/hub/health'
@@ -488,11 +510,13 @@ export interface FileRouteTypes {
     | '/nutrition/recipes'
     | '/oauth/consent'
     | '/systems/$system'
+    | '/therapeutics-by-disease/$slug'
     | '/topics/$slug'
     | '/consumer-guide/'
     | '/daily-intake/'
     | '/diseases/'
     | '/nutrition/'
+    | '/therapeutics-by-disease/'
     | '/.mcp/invoke-tool/$tool'
     | '/_authenticated/hub/admin'
     | '/_authenticated/hub/health'
@@ -517,7 +541,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   ProgramsRoute: typeof ProgramsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
-  TherapeuticsByDiseaseRoute: typeof TherapeuticsByDiseaseRoute
+  TherapeuticsByDiseaseRoute: typeof TherapeuticsByDiseaseRouteWithChildren
   TopicsRoute: typeof TopicsRouteWithChildren
   VerifyEmailRoute: typeof VerifyEmailRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
@@ -745,6 +769,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SystemsSystemRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/therapeutics-by-disease/': {
+      id: '/therapeutics-by-disease/'
+      path: '/'
+      fullPath: '/therapeutics-by-disease/'
+      preLoaderRoute: typeof TherapeuticsByDiseaseIndexRouteImport
+      parentRoute: typeof TherapeuticsByDiseaseRoute
+    }
+    '/therapeutics-by-disease/$slug': {
+      id: '/therapeutics-by-disease/$slug'
+      path: '/$slug'
+      fullPath: '/therapeutics-by-disease/$slug'
+      preLoaderRoute: typeof TherapeuticsByDiseaseSlugRouteImport
+      parentRoute: typeof TherapeuticsByDiseaseRoute
+    }
     '/topics/$slug': {
       id: '/topics/$slug'
       path: '/$slug'
@@ -873,6 +911,21 @@ const DiseasesRouteWithChildren = DiseasesRoute._addFileChildren(
   DiseasesRouteChildren,
 )
 
+interface TherapeuticsByDiseaseRouteChildren {
+  TherapeuticsByDiseaseSlugRoute: typeof TherapeuticsByDiseaseSlugRoute
+  TherapeuticsByDiseaseIndexRoute: typeof TherapeuticsByDiseaseIndexRoute
+}
+
+const TherapeuticsByDiseaseRouteChildren: TherapeuticsByDiseaseRouteChildren = {
+  TherapeuticsByDiseaseSlugRoute: TherapeuticsByDiseaseSlugRoute,
+  TherapeuticsByDiseaseIndexRoute: TherapeuticsByDiseaseIndexRoute,
+}
+
+const TherapeuticsByDiseaseRouteWithChildren =
+  TherapeuticsByDiseaseRoute._addFileChildren(
+    TherapeuticsByDiseaseRouteChildren,
+  )
+
 interface TopicsRouteChildren {
   TopicsSlugRoute: typeof TopicsSlugRoute
 }
@@ -932,7 +985,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   ProgramsRoute: ProgramsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
-  TherapeuticsByDiseaseRoute: TherapeuticsByDiseaseRoute,
+  TherapeuticsByDiseaseRoute: TherapeuticsByDiseaseRouteWithChildren,
   TopicsRoute: TopicsRouteWithChildren,
   VerifyEmailRoute: VerifyEmailRoute,
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
