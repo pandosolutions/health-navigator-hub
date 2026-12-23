@@ -39,12 +39,6 @@ const OFFERINGS = [
     href: "/therapeutics-by-disease",
   },
   {
-    slug: "ingredient-index",
-    name: "Ingredient Index",
-    tag: "Nutrition facts for your favorite ingredients",
-    href: "/nutrition/ingredient-index",
-  },
-  {
     slug: "recipes",
     name: "Recipes",
     tag: "Healthy & Therapeutic Recipes",
@@ -114,7 +108,7 @@ function OfferingsSection() {
             Section 02 — What We Offer
           </p>
           <h2 className="mt-4 max-w-2xl text-4xl font-semibold leading-tight md:text-5xl">
-            Five ways in.
+            Four ways in.
           </h2>
         </div>
 
