@@ -14,7 +14,6 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BpsProfileRouteImport } from './routes/bps-profile'
-import { Route as DailyIntakeRouteImport } from './routes/daily-intake'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as DiseasesRouteImport } from './routes/diseases'
 import { Route as McpRouteImport } from './routes/mcp'
@@ -36,12 +35,17 @@ import { Route as NutritionGeneralKnowledgeRouteImport } from './routes/nutritio
 import { Route as NutritionIngredientIndexRouteImport } from './routes/nutrition.ingredient-index'
 import { Route as NutritionRecipesRouteImport } from './routes/nutrition.recipes'
 import { Route as OauthConsentRouteImport } from './routes/oauth.consent'
+import { Route as SystemsSystemRouteImport } from './routes/systems.$system'
 import { Route as TopicsSlugRouteImport } from './routes/topics.$slug'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
 import { Route as AuthenticatedHubIndexRouteImport } from './routes/_authenticated/hub.index'
 import { Route as AuthenticatedHubAdminRouteImport } from './routes/_authenticated/hub.admin'
 import { Route as AuthenticatedHubHealthRouteImport } from './routes/_authenticated/hub.health'
 import { Route as AuthenticatedHubSavedRouteImport } from './routes/_authenticated/hub.saved'
+import { Route as NutritionGeneralKnowledgeIndexRouteImport } from './routes/nutrition.general-knowledge.index'
+import { Route as NutritionGeneralKnowledgeDailyIntakeRouteImport } from './routes/nutrition.general-knowledge.daily-intake'
+import { Route as NutritionGeneralKnowledgeDailyIntakeIndexRouteImport } from './routes/nutrition.general-knowledge.daily-intake.index'
+import { Route as NutritionGeneralKnowledgeDailyIntakeNutrientRouteImport } from './routes/nutrition.general-knowledge.daily-intake.$nutrient'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -65,11 +69,6 @@ const AuthRoute = AuthRouteImport.update({
 const BpsProfileRoute = BpsProfileRouteImport.update({
   id: '/bps-profile',
   path: '/bps-profile',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DailyIntakeRoute = DailyIntakeRouteImport.update({
-  id: '/daily-intake',
-  path: '/daily-intake',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DisclaimerRoute = DisclaimerRouteImport.update({
@@ -135,14 +134,14 @@ const AuthCallbackRoute = AuthCallbackRouteImport.update({
   getParentRoute: () => AuthRoute,
 } as any)
 const DailyIntakeIndexRoute = DailyIntakeIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => DailyIntakeRoute,
+  id: '/daily-intake/',
+  path: '/daily-intake/',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const DailyIntakeNutrientRoute = DailyIntakeNutrientRouteImport.update({
-  id: '/$nutrient',
-  path: '/$nutrient',
-  getParentRoute: () => DailyIntakeRoute,
+  id: '/daily-intake/$nutrient',
+  path: '/daily-intake/$nutrient',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const DiseasesIndexRoute = DiseasesIndexRouteImport.update({
   id: '/',
@@ -181,6 +180,11 @@ const OauthConsentRoute = OauthConsentRouteImport.update({
   path: '/oauth/consent',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SystemsSystemRoute = SystemsSystemRouteImport.update({
+  id: '/systems/$system',
+  path: '/systems/$system',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TopicsSlugRoute = TopicsSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
@@ -212,13 +216,36 @@ const AuthenticatedHubSavedRoute = AuthenticatedHubSavedRouteImport.update({
   path: '/hub/saved',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const NutritionGeneralKnowledgeIndexRoute =
+  NutritionGeneralKnowledgeIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => NutritionGeneralKnowledgeRoute,
+  } as any)
+const NutritionGeneralKnowledgeDailyIntakeRoute =
+  NutritionGeneralKnowledgeDailyIntakeRouteImport.update({
+    id: '/daily-intake',
+    path: '/daily-intake',
+    getParentRoute: () => NutritionGeneralKnowledgeRoute,
+  } as any)
+const NutritionGeneralKnowledgeDailyIntakeIndexRoute =
+  NutritionGeneralKnowledgeDailyIntakeIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => NutritionGeneralKnowledgeDailyIntakeRoute,
+  } as any)
+const NutritionGeneralKnowledgeDailyIntakeNutrientRoute =
+  NutritionGeneralKnowledgeDailyIntakeNutrientRouteImport.update({
+    id: '/$nutrient',
+    path: '/$nutrient',
+    getParentRoute: () => NutritionGeneralKnowledgeDailyIntakeRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/auth': typeof AuthRouteWithChildren
   '/bps-profile': typeof BpsProfileRoute
-  '/daily-intake': typeof DailyIntakeRouteWithChildren
   '/disclaimer': typeof DisclaimerRoute
   '/diseases': typeof DiseasesRouteWithChildren
   '/mcp': typeof McpRoute
@@ -233,10 +260,11 @@ export interface FileRoutesByFullPath {
   '/auth/callback': typeof AuthCallbackRoute
   '/daily-intake/$nutrient': typeof DailyIntakeNutrientRoute
   '/diseases/$slug': typeof DiseasesSlugRoute
-  '/nutrition/general-knowledge': typeof NutritionGeneralKnowledgeRoute
+  '/nutrition/general-knowledge': typeof NutritionGeneralKnowledgeRouteWithChildren
   '/nutrition/ingredient-index': typeof NutritionIngredientIndexRoute
   '/nutrition/recipes': typeof NutritionRecipesRoute
   '/oauth/consent': typeof OauthConsentRoute
+  '/systems/$system': typeof SystemsSystemRoute
   '/topics/$slug': typeof TopicsSlugRoute
   '/daily-intake/': typeof DailyIntakeIndexRoute
   '/diseases/': typeof DiseasesIndexRoute
@@ -245,7 +273,11 @@ export interface FileRoutesByFullPath {
   '/hub/admin': typeof AuthenticatedHubAdminRoute
   '/hub/health': typeof AuthenticatedHubHealthRoute
   '/hub/saved': typeof AuthenticatedHubSavedRoute
+  '/nutrition/general-knowledge/daily-intake': typeof NutritionGeneralKnowledgeDailyIntakeRouteWithChildren
   '/hub/': typeof AuthenticatedHubIndexRoute
+  '/nutrition/general-knowledge/': typeof NutritionGeneralKnowledgeIndexRoute
+  '/nutrition/general-knowledge/daily-intake/$nutrient': typeof NutritionGeneralKnowledgeDailyIntakeNutrientRoute
+  '/nutrition/general-knowledge/daily-intake/': typeof NutritionGeneralKnowledgeDailyIntakeIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -265,10 +297,10 @@ export interface FileRoutesByTo {
   '/auth/callback': typeof AuthCallbackRoute
   '/daily-intake/$nutrient': typeof DailyIntakeNutrientRoute
   '/diseases/$slug': typeof DiseasesSlugRoute
-  '/nutrition/general-knowledge': typeof NutritionGeneralKnowledgeRoute
   '/nutrition/ingredient-index': typeof NutritionIngredientIndexRoute
   '/nutrition/recipes': typeof NutritionRecipesRoute
   '/oauth/consent': typeof OauthConsentRoute
+  '/systems/$system': typeof SystemsSystemRoute
   '/topics/$slug': typeof TopicsSlugRoute
   '/daily-intake': typeof DailyIntakeIndexRoute
   '/diseases': typeof DiseasesIndexRoute
@@ -278,6 +310,9 @@ export interface FileRoutesByTo {
   '/hub/health': typeof AuthenticatedHubHealthRoute
   '/hub/saved': typeof AuthenticatedHubSavedRoute
   '/hub': typeof AuthenticatedHubIndexRoute
+  '/nutrition/general-knowledge': typeof NutritionGeneralKnowledgeIndexRoute
+  '/nutrition/general-knowledge/daily-intake/$nutrient': typeof NutritionGeneralKnowledgeDailyIntakeNutrientRoute
+  '/nutrition/general-knowledge/daily-intake': typeof NutritionGeneralKnowledgeDailyIntakeIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -286,7 +321,6 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRouteWithChildren
   '/bps-profile': typeof BpsProfileRoute
-  '/daily-intake': typeof DailyIntakeRouteWithChildren
   '/disclaimer': typeof DisclaimerRoute
   '/diseases': typeof DiseasesRouteWithChildren
   '/mcp': typeof McpRoute
@@ -301,10 +335,11 @@ export interface FileRoutesById {
   '/auth/callback': typeof AuthCallbackRoute
   '/daily-intake/$nutrient': typeof DailyIntakeNutrientRoute
   '/diseases/$slug': typeof DiseasesSlugRoute
-  '/nutrition/general-knowledge': typeof NutritionGeneralKnowledgeRoute
+  '/nutrition/general-knowledge': typeof NutritionGeneralKnowledgeRouteWithChildren
   '/nutrition/ingredient-index': typeof NutritionIngredientIndexRoute
   '/nutrition/recipes': typeof NutritionRecipesRoute
   '/oauth/consent': typeof OauthConsentRoute
+  '/systems/$system': typeof SystemsSystemRoute
   '/topics/$slug': typeof TopicsSlugRoute
   '/daily-intake/': typeof DailyIntakeIndexRoute
   '/diseases/': typeof DiseasesIndexRoute
@@ -313,7 +348,11 @@ export interface FileRoutesById {
   '/_authenticated/hub/admin': typeof AuthenticatedHubAdminRoute
   '/_authenticated/hub/health': typeof AuthenticatedHubHealthRoute
   '/_authenticated/hub/saved': typeof AuthenticatedHubSavedRoute
+  '/nutrition/general-knowledge/daily-intake': typeof NutritionGeneralKnowledgeDailyIntakeRouteWithChildren
   '/_authenticated/hub/': typeof AuthenticatedHubIndexRoute
+  '/nutrition/general-knowledge/': typeof NutritionGeneralKnowledgeIndexRoute
+  '/nutrition/general-knowledge/daily-intake/$nutrient': typeof NutritionGeneralKnowledgeDailyIntakeNutrientRoute
+  '/nutrition/general-knowledge/daily-intake/': typeof NutritionGeneralKnowledgeDailyIntakeIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -322,7 +361,6 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/bps-profile'
-    | '/daily-intake'
     | '/disclaimer'
     | '/diseases'
     | '/mcp'
@@ -341,6 +379,7 @@ export interface FileRouteTypes {
     | '/nutrition/ingredient-index'
     | '/nutrition/recipes'
     | '/oauth/consent'
+    | '/systems/$system'
     | '/topics/$slug'
     | '/daily-intake/'
     | '/diseases/'
@@ -349,7 +388,11 @@ export interface FileRouteTypes {
     | '/hub/admin'
     | '/hub/health'
     | '/hub/saved'
+    | '/nutrition/general-knowledge/daily-intake'
     | '/hub/'
+    | '/nutrition/general-knowledge/'
+    | '/nutrition/general-knowledge/daily-intake/$nutrient'
+    | '/nutrition/general-knowledge/daily-intake/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -369,10 +412,10 @@ export interface FileRouteTypes {
     | '/auth/callback'
     | '/daily-intake/$nutrient'
     | '/diseases/$slug'
-    | '/nutrition/general-knowledge'
     | '/nutrition/ingredient-index'
     | '/nutrition/recipes'
     | '/oauth/consent'
+    | '/systems/$system'
     | '/topics/$slug'
     | '/daily-intake'
     | '/diseases'
@@ -382,6 +425,9 @@ export interface FileRouteTypes {
     | '/hub/health'
     | '/hub/saved'
     | '/hub'
+    | '/nutrition/general-knowledge'
+    | '/nutrition/general-knowledge/daily-intake/$nutrient'
+    | '/nutrition/general-knowledge/daily-intake'
   id:
     | '__root__'
     | '/'
@@ -389,7 +435,6 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/bps-profile'
-    | '/daily-intake'
     | '/disclaimer'
     | '/diseases'
     | '/mcp'
@@ -408,6 +453,7 @@ export interface FileRouteTypes {
     | '/nutrition/ingredient-index'
     | '/nutrition/recipes'
     | '/oauth/consent'
+    | '/systems/$system'
     | '/topics/$slug'
     | '/daily-intake/'
     | '/diseases/'
@@ -416,7 +462,11 @@ export interface FileRouteTypes {
     | '/_authenticated/hub/admin'
     | '/_authenticated/hub/health'
     | '/_authenticated/hub/saved'
+    | '/nutrition/general-knowledge/daily-intake'
     | '/_authenticated/hub/'
+    | '/nutrition/general-knowledge/'
+    | '/nutrition/general-knowledge/daily-intake/$nutrient'
+    | '/nutrition/general-knowledge/daily-intake/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -425,7 +475,6 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AuthRoute: typeof AuthRouteWithChildren
   BpsProfileRoute: typeof BpsProfileRoute
-  DailyIntakeRoute: typeof DailyIntakeRouteWithChildren
   DisclaimerRoute: typeof DisclaimerRoute
   DiseasesRoute: typeof DiseasesRouteWithChildren
   McpRoute: typeof McpRoute
@@ -437,10 +486,13 @@ export interface RootRouteChildren {
   VerifyEmailRoute: typeof VerifyEmailRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
-  NutritionGeneralKnowledgeRoute: typeof NutritionGeneralKnowledgeRoute
+  DailyIntakeNutrientRoute: typeof DailyIntakeNutrientRoute
+  NutritionGeneralKnowledgeRoute: typeof NutritionGeneralKnowledgeRouteWithChildren
   NutritionIngredientIndexRoute: typeof NutritionIngredientIndexRoute
   NutritionRecipesRoute: typeof NutritionRecipesRoute
   OauthConsentRoute: typeof OauthConsentRoute
+  SystemsSystemRoute: typeof SystemsSystemRoute
+  DailyIntakeIndexRoute: typeof DailyIntakeIndexRoute
   NutritionIndexRoute: typeof NutritionIndexRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
 }
@@ -480,13 +532,6 @@ declare module '@tanstack/react-router' {
       path: '/bps-profile'
       fullPath: '/bps-profile'
       preLoaderRoute: typeof BpsProfileRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/daily-intake': {
-      id: '/daily-intake'
-      path: '/daily-intake'
-      fullPath: '/daily-intake'
-      preLoaderRoute: typeof DailyIntakeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/disclaimer': {
@@ -575,17 +620,17 @@ declare module '@tanstack/react-router' {
     }
     '/daily-intake/': {
       id: '/daily-intake/'
-      path: '/'
+      path: '/daily-intake'
       fullPath: '/daily-intake/'
       preLoaderRoute: typeof DailyIntakeIndexRouteImport
-      parentRoute: typeof DailyIntakeRoute
+      parentRoute: typeof rootRouteImport
     }
     '/daily-intake/$nutrient': {
       id: '/daily-intake/$nutrient'
-      path: '/$nutrient'
+      path: '/daily-intake/$nutrient'
       fullPath: '/daily-intake/$nutrient'
       preLoaderRoute: typeof DailyIntakeNutrientRouteImport
-      parentRoute: typeof DailyIntakeRoute
+      parentRoute: typeof rootRouteImport
     }
     '/diseases/': {
       id: '/diseases/'
@@ -636,6 +681,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OauthConsentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/systems/$system': {
+      id: '/systems/$system'
+      path: '/systems/$system'
+      fullPath: '/systems/$system'
+      preLoaderRoute: typeof SystemsSystemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/topics/$slug': {
       id: '/topics/$slug'
       path: '/$slug'
@@ -678,6 +730,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedHubSavedRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/nutrition/general-knowledge/': {
+      id: '/nutrition/general-knowledge/'
+      path: '/'
+      fullPath: '/nutrition/general-knowledge/'
+      preLoaderRoute: typeof NutritionGeneralKnowledgeIndexRouteImport
+      parentRoute: typeof NutritionGeneralKnowledgeRoute
+    }
+    '/nutrition/general-knowledge/daily-intake': {
+      id: '/nutrition/general-knowledge/daily-intake'
+      path: '/daily-intake'
+      fullPath: '/nutrition/general-knowledge/daily-intake'
+      preLoaderRoute: typeof NutritionGeneralKnowledgeDailyIntakeRouteImport
+      parentRoute: typeof NutritionGeneralKnowledgeRoute
+    }
+    '/nutrition/general-knowledge/daily-intake/': {
+      id: '/nutrition/general-knowledge/daily-intake/'
+      path: '/'
+      fullPath: '/nutrition/general-knowledge/daily-intake/'
+      preLoaderRoute: typeof NutritionGeneralKnowledgeDailyIntakeIndexRouteImport
+      parentRoute: typeof NutritionGeneralKnowledgeDailyIntakeRoute
+    }
+    '/nutrition/general-knowledge/daily-intake/$nutrient': {
+      id: '/nutrition/general-knowledge/daily-intake/$nutrient'
+      path: '/$nutrient'
+      fullPath: '/nutrition/general-knowledge/daily-intake/$nutrient'
+      preLoaderRoute: typeof NutritionGeneralKnowledgeDailyIntakeNutrientRouteImport
+      parentRoute: typeof NutritionGeneralKnowledgeDailyIntakeRoute
+    }
   }
 }
 
@@ -708,20 +788,6 @@ const AuthRouteChildren: AuthRouteChildren = {
 
 const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
 
-interface DailyIntakeRouteChildren {
-  DailyIntakeNutrientRoute: typeof DailyIntakeNutrientRoute
-  DailyIntakeIndexRoute: typeof DailyIntakeIndexRoute
-}
-
-const DailyIntakeRouteChildren: DailyIntakeRouteChildren = {
-  DailyIntakeNutrientRoute: DailyIntakeNutrientRoute,
-  DailyIntakeIndexRoute: DailyIntakeIndexRoute,
-}
-
-const DailyIntakeRouteWithChildren = DailyIntakeRoute._addFileChildren(
-  DailyIntakeRouteChildren,
-)
-
 interface DiseasesRouteChildren {
   DiseasesSlugRoute: typeof DiseasesSlugRoute
   DiseasesIndexRoute: typeof DiseasesIndexRoute
@@ -747,13 +813,47 @@ const TopicsRouteChildren: TopicsRouteChildren = {
 const TopicsRouteWithChildren =
   TopicsRoute._addFileChildren(TopicsRouteChildren)
 
+interface NutritionGeneralKnowledgeDailyIntakeRouteChildren {
+  NutritionGeneralKnowledgeDailyIntakeNutrientRoute: typeof NutritionGeneralKnowledgeDailyIntakeNutrientRoute
+  NutritionGeneralKnowledgeDailyIntakeIndexRoute: typeof NutritionGeneralKnowledgeDailyIntakeIndexRoute
+}
+
+const NutritionGeneralKnowledgeDailyIntakeRouteChildren: NutritionGeneralKnowledgeDailyIntakeRouteChildren =
+  {
+    NutritionGeneralKnowledgeDailyIntakeNutrientRoute:
+      NutritionGeneralKnowledgeDailyIntakeNutrientRoute,
+    NutritionGeneralKnowledgeDailyIntakeIndexRoute:
+      NutritionGeneralKnowledgeDailyIntakeIndexRoute,
+  }
+
+const NutritionGeneralKnowledgeDailyIntakeRouteWithChildren =
+  NutritionGeneralKnowledgeDailyIntakeRoute._addFileChildren(
+    NutritionGeneralKnowledgeDailyIntakeRouteChildren,
+  )
+
+interface NutritionGeneralKnowledgeRouteChildren {
+  NutritionGeneralKnowledgeDailyIntakeRoute: typeof NutritionGeneralKnowledgeDailyIntakeRouteWithChildren
+  NutritionGeneralKnowledgeIndexRoute: typeof NutritionGeneralKnowledgeIndexRoute
+}
+
+const NutritionGeneralKnowledgeRouteChildren: NutritionGeneralKnowledgeRouteChildren =
+  {
+    NutritionGeneralKnowledgeDailyIntakeRoute:
+      NutritionGeneralKnowledgeDailyIntakeRouteWithChildren,
+    NutritionGeneralKnowledgeIndexRoute: NutritionGeneralKnowledgeIndexRoute,
+  }
+
+const NutritionGeneralKnowledgeRouteWithChildren =
+  NutritionGeneralKnowledgeRoute._addFileChildren(
+    NutritionGeneralKnowledgeRouteChildren,
+  )
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   AuthRoute: AuthRouteWithChildren,
   BpsProfileRoute: BpsProfileRoute,
-  DailyIntakeRoute: DailyIntakeRouteWithChildren,
   DisclaimerRoute: DisclaimerRoute,
   DiseasesRoute: DiseasesRouteWithChildren,
   McpRoute: McpRoute,
@@ -766,10 +866,13 @@ const rootRouteChildren: RootRouteChildren = {
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
-  NutritionGeneralKnowledgeRoute: NutritionGeneralKnowledgeRoute,
+  DailyIntakeNutrientRoute: DailyIntakeNutrientRoute,
+  NutritionGeneralKnowledgeRoute: NutritionGeneralKnowledgeRouteWithChildren,
   NutritionIngredientIndexRoute: NutritionIngredientIndexRoute,
   NutritionRecipesRoute: NutritionRecipesRoute,
   OauthConsentRoute: OauthConsentRoute,
+  SystemsSystemRoute: SystemsSystemRoute,
+  DailyIntakeIndexRoute: DailyIntakeIndexRoute,
   NutritionIndexRoute: NutritionIndexRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
 }
