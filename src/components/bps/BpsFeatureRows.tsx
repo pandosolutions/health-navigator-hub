@@ -92,7 +92,7 @@ export function BpsFeatureRows({
         filled={filled}
         onStart={onStart}
         link={
-          <Link to="/daily-intake" className={ghostBtn}>
+          <Link to="/nutrition/general-knowledge/daily-intake" className={ghostBtn}>
             Open Daily Intake
           </Link>
         }

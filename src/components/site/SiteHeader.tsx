@@ -7,7 +7,6 @@ import moringaLogo from "@/assets/moringa-logo.png";
 const NAV = [
   { to: "/", label: "Home" },
   { to: "/diseases", label: "Diseases" },
-  { to: "/daily-intake", label: "Daily Intake" },
   { to: "/bps-profile", label: "BPS Profile" },
   { to: "/nutrition", label: "Nutrition" },
   { to: "/about", label: "About" },
