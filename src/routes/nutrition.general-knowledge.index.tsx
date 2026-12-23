@@ -34,6 +34,20 @@ function GeneralKnowledge() {
             Open →
           </div>
         </Link>
+        <Link
+          to="/nutrition/general-knowledge/supplement-smarts"
+          className="group flex min-h-40 flex-col justify-between rounded-sm border border-[color:var(--color-hairline)] p-6 transition-colors [@media(hover:hover)]:hover:border-foreground active:border-foreground"
+        >
+          <div>
+            <div className="text-2xl font-medium">Supplement Smarts</div>
+            <div className="mt-3 text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
+              The Rules of Supplementation
+            </div>
+          </div>
+          <div className="mt-8 text-[11px] uppercase tracking-[0.2em] text-muted-foreground [@media(hover:hover)]:group-hover:text-foreground group-active:text-foreground">
+            Open →
+          </div>
+        </Link>
       </div>
     </div>
   );

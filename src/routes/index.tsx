@@ -23,16 +23,6 @@ export const Route = createFileRoute("/")({
 
 const OFFERINGS = [
   {
-    slug: "daily-nutrition-standards",
-    name: "Daily Nutrition Standards",
-    tag: "Adults, Children, Elderly, Pregnancies",
-  },
-  {
-    slug: "supplement-smarts",
-    name: "Supplement Smarts",
-    tag: "The Rules of Supplementation",
-  },
-  {
     slug: "therapeutics-by-disease",
     name: "Therapeutics by Disease",
     tag: "Medicine",
@@ -43,6 +33,12 @@ const OFFERINGS = [
     name: "Recipes",
     tag: "Healthy & Therapeutic Recipes",
     href: "/nutrition/recipes",
+  },
+  {
+    slug: "consumer-guide",
+    name: "Consumer Guide",
+    tag: "Common Dietary Toxins",
+    href: "/consumer-guide",
   },
 ] as const;
 
@@ -108,7 +104,7 @@ function OfferingsSection() {
             Section 02 — What We Offer
           </p>
           <h2 className="mt-4 max-w-2xl text-4xl font-semibold leading-tight md:text-5xl">
-            Four ways in.
+            Three ways in.
           </h2>
         </div>
 
@@ -123,24 +119,18 @@ function OfferingsSection() {
                   </div>
                 </div>
                 <div className="shrink-0 text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
-                  {"href" in o ? "Open →" : "Coming soon"}
+                  Open →
                 </div>
               </>
             );
             return (
               <li key={o.slug}>
-                {"href" in o ? (
-                  <Link
-                    to={o.href}
-                    className="group flex flex-wrap items-baseline justify-between gap-6 border-b border-[color:var(--color-hairline)] py-10 [@media(hover:hover)]:hover:bg-white/[0.02] active:bg-white/[0.03] transition-colors [&>div:last-child]:[@media(hover:hover)]:group-hover:text-foreground [&>div:last-child]:group-active:text-foreground"
-                  >
-                    {content}
-                  </Link>
-                ) : (
-                  <div className="flex flex-wrap items-baseline justify-between gap-6 border-b border-[color:var(--color-hairline)] py-10">
-                    {content}
-                  </div>
-                )}
+              <Link
+                to={o.href}
+                className="group flex flex-wrap items-baseline justify-between gap-6 border-b border-[color:var(--color-hairline)] py-10 [@media(hover:hover)]:hover:bg-white/[0.02] active:bg-white/[0.03] transition-colors [&>div:last-child]:[@media(hover:hover)]:group-hover:text-foreground [&>div:last-child]:group-active:text-foreground"
+              >
+                {content}
+              </Link>
               </li>
             );
           })}
