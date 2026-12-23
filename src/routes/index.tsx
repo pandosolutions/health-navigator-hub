@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AnatomyExplorer } from "@/components/anatomy/AnatomyExplorer";
+import { P4Orbs } from "@/components/site/P4Orbs";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -35,7 +36,8 @@ const OFFERINGS = [
   {
     slug: "therapeutics-by-disease",
     name: "Therapeutics by Disease",
-    tag: "Predictive, Preventative, Personalize, Participatory Medicine",
+    tag: "Medicine",
+    p4: true,
     href: "/therapeutics-by-disease",
   },
   {
@@ -118,6 +120,11 @@ function OfferingsSection() {
               <>
                 <div>
                   <div className="text-3xl font-medium md:text-4xl">{o.name}</div>
+                  {"p4" in o && (
+                    <div className="mt-5">
+                      <P4Orbs />
+                    </div>
+                  )}
                   <div className="mt-3 text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
                     {o.tag}
                   </div>

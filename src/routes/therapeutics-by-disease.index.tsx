@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CONDITIONS } from "@/data/therapeutic-conditions";
+import { P4Orbs } from "@/components/site/P4Orbs";
 
 export const Route = createFileRoute("/therapeutics-by-disease/")({
   head: () => ({
@@ -7,12 +8,12 @@ export const Route = createFileRoute("/therapeutics-by-disease/")({
       { title: "Therapeutics by Disease — Personalized Nutrition" },
       {
         name: "description",
-        content: "Predictive, Preventative, Personalize, Participatory Medicine.",
+        content: "Predictive, Preventative, Personalized, Participatory Medicine.",
       },
       { property: "og:title", content: "Therapeutics by Disease — Personalized Nutrition" },
       {
         property: "og:description",
-        content: "Predictive, Preventative, Personalize, Participatory Medicine.",
+        content: "Predictive, Preventative, Personalized, Participatory Medicine.",
       },
     ],
   }),
@@ -25,8 +26,11 @@ function TherapeuticsByDisease() {
       <p className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
         Therapeutics by Disease
       </p>
-      <h1 className="mt-6 text-5xl font-semibold leading-tight md:text-6xl">
-        Predictive, Preventative, Personalize, Participatory Medicine.
+      <h1 className="mt-10">
+        <P4Orbs size="lg" />
+        <span className="mt-8 block text-5xl font-semibold leading-tight md:text-6xl">
+          Medicine.
+        </span>
       </h1>
       <ul className="mt-16 grid gap-x-10 sm:grid-cols-2">
         {CONDITIONS.map((c) => (
