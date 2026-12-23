@@ -28,6 +28,8 @@ import { Route as VerifyEmailRouteImport } from './routes/verify-email'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
+import { Route as ConsumerGuideIndexRouteImport } from './routes/consumer-guide.index'
+import { Route as ConsumerGuideCommonDietaryToxinsRouteImport } from './routes/consumer-guide.common-dietary-toxins'
 import { Route as DailyIntakeIndexRouteImport } from './routes/daily-intake.index'
 import { Route as DailyIntakeNutrientRouteImport } from './routes/daily-intake.$nutrient'
 import { Route as DiseasesIndexRouteImport } from './routes/diseases.index'
@@ -141,6 +143,17 @@ const AuthCallbackRoute = AuthCallbackRouteImport.update({
   path: '/callback',
   getParentRoute: () => AuthRoute,
 } as any)
+const ConsumerGuideIndexRoute = ConsumerGuideIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ConsumerGuideRoute,
+} as any)
+const ConsumerGuideCommonDietaryToxinsRoute =
+  ConsumerGuideCommonDietaryToxinsRouteImport.update({
+    id: '/common-dietary-toxins',
+    path: '/common-dietary-toxins',
+    getParentRoute: () => ConsumerGuideRoute,
+  } as any)
 const DailyIntakeIndexRoute = DailyIntakeIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -230,7 +243,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRouteWithChildren
   '/bps-profile': typeof BpsProfileRoute
-  '/consumer-guide': typeof ConsumerGuideRoute
+  '/consumer-guide': typeof ConsumerGuideRouteWithChildren
   '/daily-intake': typeof DailyIntakeRouteWithChildren
   '/disclaimer': typeof DisclaimerRoute
   '/diseases': typeof DiseasesRouteWithChildren
@@ -244,6 +257,7 @@ export interface FileRoutesByFullPath {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/consumer-guide/common-dietary-toxins': typeof ConsumerGuideCommonDietaryToxinsRoute
   '/daily-intake/$nutrient': typeof DailyIntakeNutrientRoute
   '/diseases/$slug': typeof DiseasesSlugRoute
   '/nutrition/general-knowledge': typeof NutritionGeneralKnowledgeRoute
@@ -252,6 +266,7 @@ export interface FileRoutesByFullPath {
   '/oauth/consent': typeof OauthConsentRoute
   '/systems/$system': typeof SystemsSystemRoute
   '/topics/$slug': typeof TopicsSlugRoute
+  '/consumer-guide/': typeof ConsumerGuideIndexRoute
   '/daily-intake/': typeof DailyIntakeIndexRoute
   '/diseases/': typeof DiseasesIndexRoute
   '/nutrition/': typeof NutritionIndexRoute
@@ -266,7 +281,6 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRouteWithChildren
   '/bps-profile': typeof BpsProfileRoute
-  '/consumer-guide': typeof ConsumerGuideRoute
   '/disclaimer': typeof DisclaimerRoute
   '/mcp': typeof McpRoute
   '/privacy': typeof PrivacyRoute
@@ -278,6 +292,7 @@ export interface FileRoutesByTo {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/consumer-guide/common-dietary-toxins': typeof ConsumerGuideCommonDietaryToxinsRoute
   '/daily-intake/$nutrient': typeof DailyIntakeNutrientRoute
   '/diseases/$slug': typeof DiseasesSlugRoute
   '/nutrition/general-knowledge': typeof NutritionGeneralKnowledgeRoute
@@ -286,6 +301,7 @@ export interface FileRoutesByTo {
   '/oauth/consent': typeof OauthConsentRoute
   '/systems/$system': typeof SystemsSystemRoute
   '/topics/$slug': typeof TopicsSlugRoute
+  '/consumer-guide': typeof ConsumerGuideIndexRoute
   '/daily-intake': typeof DailyIntakeIndexRoute
   '/diseases': typeof DiseasesIndexRoute
   '/nutrition': typeof NutritionIndexRoute
@@ -302,7 +318,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRouteWithChildren
   '/bps-profile': typeof BpsProfileRoute
-  '/consumer-guide': typeof ConsumerGuideRoute
+  '/consumer-guide': typeof ConsumerGuideRouteWithChildren
   '/daily-intake': typeof DailyIntakeRouteWithChildren
   '/disclaimer': typeof DisclaimerRoute
   '/diseases': typeof DiseasesRouteWithChildren
@@ -316,6 +332,7 @@ export interface FileRoutesById {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/consumer-guide/common-dietary-toxins': typeof ConsumerGuideCommonDietaryToxinsRoute
   '/daily-intake/$nutrient': typeof DailyIntakeNutrientRoute
   '/diseases/$slug': typeof DiseasesSlugRoute
   '/nutrition/general-knowledge': typeof NutritionGeneralKnowledgeRoute
@@ -324,6 +341,7 @@ export interface FileRoutesById {
   '/oauth/consent': typeof OauthConsentRoute
   '/systems/$system': typeof SystemsSystemRoute
   '/topics/$slug': typeof TopicsSlugRoute
+  '/consumer-guide/': typeof ConsumerGuideIndexRoute
   '/daily-intake/': typeof DailyIntakeIndexRoute
   '/diseases/': typeof DiseasesIndexRoute
   '/nutrition/': typeof NutritionIndexRoute
@@ -354,6 +372,7 @@ export interface FileRouteTypes {
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/auth/callback'
+    | '/consumer-guide/common-dietary-toxins'
     | '/daily-intake/$nutrient'
     | '/diseases/$slug'
     | '/nutrition/general-knowledge'
@@ -362,6 +381,7 @@ export interface FileRouteTypes {
     | '/oauth/consent'
     | '/systems/$system'
     | '/topics/$slug'
+    | '/consumer-guide/'
     | '/daily-intake/'
     | '/diseases/'
     | '/nutrition/'
@@ -376,7 +396,6 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/bps-profile'
-    | '/consumer-guide'
     | '/disclaimer'
     | '/mcp'
     | '/privacy'
@@ -388,6 +407,7 @@ export interface FileRouteTypes {
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/auth/callback'
+    | '/consumer-guide/common-dietary-toxins'
     | '/daily-intake/$nutrient'
     | '/diseases/$slug'
     | '/nutrition/general-knowledge'
@@ -396,6 +416,7 @@ export interface FileRouteTypes {
     | '/oauth/consent'
     | '/systems/$system'
     | '/topics/$slug'
+    | '/consumer-guide'
     | '/daily-intake'
     | '/diseases'
     | '/nutrition'
@@ -425,6 +446,7 @@ export interface FileRouteTypes {
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/auth/callback'
+    | '/consumer-guide/common-dietary-toxins'
     | '/daily-intake/$nutrient'
     | '/diseases/$slug'
     | '/nutrition/general-knowledge'
@@ -433,6 +455,7 @@ export interface FileRouteTypes {
     | '/oauth/consent'
     | '/systems/$system'
     | '/topics/$slug'
+    | '/consumer-guide/'
     | '/daily-intake/'
     | '/diseases/'
     | '/nutrition/'
@@ -449,7 +472,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AuthRoute: typeof AuthRouteWithChildren
   BpsProfileRoute: typeof BpsProfileRoute
-  ConsumerGuideRoute: typeof ConsumerGuideRoute
+  ConsumerGuideRoute: typeof ConsumerGuideRouteWithChildren
   DailyIntakeRoute: typeof DailyIntakeRouteWithChildren
   DisclaimerRoute: typeof DisclaimerRoute
   DiseasesRoute: typeof DiseasesRouteWithChildren
@@ -606,6 +629,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthCallbackRouteImport
       parentRoute: typeof AuthRoute
     }
+    '/consumer-guide/': {
+      id: '/consumer-guide/'
+      path: '/'
+      fullPath: '/consumer-guide/'
+      preLoaderRoute: typeof ConsumerGuideIndexRouteImport
+      parentRoute: typeof ConsumerGuideRoute
+    }
+    '/consumer-guide/common-dietary-toxins': {
+      id: '/consumer-guide/common-dietary-toxins'
+      path: '/common-dietary-toxins'
+      fullPath: '/consumer-guide/common-dietary-toxins'
+      preLoaderRoute: typeof ConsumerGuideCommonDietaryToxinsRouteImport
+      parentRoute: typeof ConsumerGuideRoute
+    }
     '/daily-intake/': {
       id: '/daily-intake/'
       path: '/'
@@ -748,6 +785,20 @@ const AuthRouteChildren: AuthRouteChildren = {
 
 const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
 
+interface ConsumerGuideRouteChildren {
+  ConsumerGuideCommonDietaryToxinsRoute: typeof ConsumerGuideCommonDietaryToxinsRoute
+  ConsumerGuideIndexRoute: typeof ConsumerGuideIndexRoute
+}
+
+const ConsumerGuideRouteChildren: ConsumerGuideRouteChildren = {
+  ConsumerGuideCommonDietaryToxinsRoute: ConsumerGuideCommonDietaryToxinsRoute,
+  ConsumerGuideIndexRoute: ConsumerGuideIndexRoute,
+}
+
+const ConsumerGuideRouteWithChildren = ConsumerGuideRoute._addFileChildren(
+  ConsumerGuideRouteChildren,
+)
+
 interface DailyIntakeRouteChildren {
   DailyIntakeNutrientRoute: typeof DailyIntakeNutrientRoute
   DailyIntakeIndexRoute: typeof DailyIntakeIndexRoute
@@ -793,7 +844,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AuthRoute: AuthRouteWithChildren,
   BpsProfileRoute: BpsProfileRoute,
-  ConsumerGuideRoute: ConsumerGuideRoute,
+  ConsumerGuideRoute: ConsumerGuideRouteWithChildren,
   DailyIntakeRoute: DailyIntakeRouteWithChildren,
   DisclaimerRoute: DisclaimerRoute,
   DiseasesRoute: DiseasesRouteWithChildren,
