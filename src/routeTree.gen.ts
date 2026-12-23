@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BpsProfileRouteImport } from './routes/bps-profile'
+import { Route as ConsumerGuideRouteImport } from './routes/consumer-guide'
 import { Route as DailyIntakeRouteImport } from './routes/daily-intake'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as DiseasesRouteImport } from './routes/diseases'
@@ -36,6 +37,7 @@ import { Route as NutritionGeneralKnowledgeRouteImport } from './routes/nutritio
 import { Route as NutritionIngredientIndexRouteImport } from './routes/nutrition.ingredient-index'
 import { Route as NutritionRecipesRouteImport } from './routes/nutrition.recipes'
 import { Route as OauthConsentRouteImport } from './routes/oauth.consent'
+import { Route as SystemsSystemRouteImport } from './routes/systems.$system'
 import { Route as TopicsSlugRouteImport } from './routes/topics.$slug'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
 import { Route as AuthenticatedHubIndexRouteImport } from './routes/_authenticated/hub.index'
@@ -65,6 +67,11 @@ const AuthRoute = AuthRouteImport.update({
 const BpsProfileRoute = BpsProfileRouteImport.update({
   id: '/bps-profile',
   path: '/bps-profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConsumerGuideRoute = ConsumerGuideRouteImport.update({
+  id: '/consumer-guide',
+  path: '/consumer-guide',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DailyIntakeRoute = DailyIntakeRouteImport.update({
@@ -181,6 +188,11 @@ const OauthConsentRoute = OauthConsentRouteImport.update({
   path: '/oauth/consent',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SystemsSystemRoute = SystemsSystemRouteImport.update({
+  id: '/systems/$system',
+  path: '/systems/$system',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TopicsSlugRoute = TopicsSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
@@ -218,6 +230,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRouteWithChildren
   '/bps-profile': typeof BpsProfileRoute
+  '/consumer-guide': typeof ConsumerGuideRoute
   '/daily-intake': typeof DailyIntakeRouteWithChildren
   '/disclaimer': typeof DisclaimerRoute
   '/diseases': typeof DiseasesRouteWithChildren
@@ -237,6 +250,7 @@ export interface FileRoutesByFullPath {
   '/nutrition/ingredient-index': typeof NutritionIngredientIndexRoute
   '/nutrition/recipes': typeof NutritionRecipesRoute
   '/oauth/consent': typeof OauthConsentRoute
+  '/systems/$system': typeof SystemsSystemRoute
   '/topics/$slug': typeof TopicsSlugRoute
   '/daily-intake/': typeof DailyIntakeIndexRoute
   '/diseases/': typeof DiseasesIndexRoute
@@ -252,6 +266,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRouteWithChildren
   '/bps-profile': typeof BpsProfileRoute
+  '/consumer-guide': typeof ConsumerGuideRoute
   '/disclaimer': typeof DisclaimerRoute
   '/mcp': typeof McpRoute
   '/privacy': typeof PrivacyRoute
@@ -269,6 +284,7 @@ export interface FileRoutesByTo {
   '/nutrition/ingredient-index': typeof NutritionIngredientIndexRoute
   '/nutrition/recipes': typeof NutritionRecipesRoute
   '/oauth/consent': typeof OauthConsentRoute
+  '/systems/$system': typeof SystemsSystemRoute
   '/topics/$slug': typeof TopicsSlugRoute
   '/daily-intake': typeof DailyIntakeIndexRoute
   '/diseases': typeof DiseasesIndexRoute
@@ -286,6 +302,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRouteWithChildren
   '/bps-profile': typeof BpsProfileRoute
+  '/consumer-guide': typeof ConsumerGuideRoute
   '/daily-intake': typeof DailyIntakeRouteWithChildren
   '/disclaimer': typeof DisclaimerRoute
   '/diseases': typeof DiseasesRouteWithChildren
@@ -305,6 +322,7 @@ export interface FileRoutesById {
   '/nutrition/ingredient-index': typeof NutritionIngredientIndexRoute
   '/nutrition/recipes': typeof NutritionRecipesRoute
   '/oauth/consent': typeof OauthConsentRoute
+  '/systems/$system': typeof SystemsSystemRoute
   '/topics/$slug': typeof TopicsSlugRoute
   '/daily-intake/': typeof DailyIntakeIndexRoute
   '/diseases/': typeof DiseasesIndexRoute
@@ -322,6 +340,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/bps-profile'
+    | '/consumer-guide'
     | '/daily-intake'
     | '/disclaimer'
     | '/diseases'
@@ -341,6 +360,7 @@ export interface FileRouteTypes {
     | '/nutrition/ingredient-index'
     | '/nutrition/recipes'
     | '/oauth/consent'
+    | '/systems/$system'
     | '/topics/$slug'
     | '/daily-intake/'
     | '/diseases/'
@@ -356,6 +376,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/bps-profile'
+    | '/consumer-guide'
     | '/disclaimer'
     | '/mcp'
     | '/privacy'
@@ -373,6 +394,7 @@ export interface FileRouteTypes {
     | '/nutrition/ingredient-index'
     | '/nutrition/recipes'
     | '/oauth/consent'
+    | '/systems/$system'
     | '/topics/$slug'
     | '/daily-intake'
     | '/diseases'
@@ -389,6 +411,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/bps-profile'
+    | '/consumer-guide'
     | '/daily-intake'
     | '/disclaimer'
     | '/diseases'
@@ -408,6 +431,7 @@ export interface FileRouteTypes {
     | '/nutrition/ingredient-index'
     | '/nutrition/recipes'
     | '/oauth/consent'
+    | '/systems/$system'
     | '/topics/$slug'
     | '/daily-intake/'
     | '/diseases/'
@@ -425,6 +449,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AuthRoute: typeof AuthRouteWithChildren
   BpsProfileRoute: typeof BpsProfileRoute
+  ConsumerGuideRoute: typeof ConsumerGuideRoute
   DailyIntakeRoute: typeof DailyIntakeRouteWithChildren
   DisclaimerRoute: typeof DisclaimerRoute
   DiseasesRoute: typeof DiseasesRouteWithChildren
@@ -441,6 +466,7 @@ export interface RootRouteChildren {
   NutritionIngredientIndexRoute: typeof NutritionIngredientIndexRoute
   NutritionRecipesRoute: typeof NutritionRecipesRoute
   OauthConsentRoute: typeof OauthConsentRoute
+  SystemsSystemRoute: typeof SystemsSystemRoute
   NutritionIndexRoute: typeof NutritionIndexRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
 }
@@ -480,6 +506,13 @@ declare module '@tanstack/react-router' {
       path: '/bps-profile'
       fullPath: '/bps-profile'
       preLoaderRoute: typeof BpsProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/consumer-guide': {
+      id: '/consumer-guide'
+      path: '/consumer-guide'
+      fullPath: '/consumer-guide'
+      preLoaderRoute: typeof ConsumerGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/daily-intake': {
@@ -636,6 +669,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OauthConsentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/systems/$system': {
+      id: '/systems/$system'
+      path: '/systems/$system'
+      fullPath: '/systems/$system'
+      preLoaderRoute: typeof SystemsSystemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/topics/$slug': {
       id: '/topics/$slug'
       path: '/$slug'
@@ -753,6 +793,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AuthRoute: AuthRouteWithChildren,
   BpsProfileRoute: BpsProfileRoute,
+  ConsumerGuideRoute: ConsumerGuideRoute,
   DailyIntakeRoute: DailyIntakeRouteWithChildren,
   DisclaimerRoute: DisclaimerRoute,
   DiseasesRoute: DiseasesRouteWithChildren,
@@ -770,6 +811,7 @@ const rootRouteChildren: RootRouteChildren = {
   NutritionIngredientIndexRoute: NutritionIngredientIndexRoute,
   NutritionRecipesRoute: NutritionRecipesRoute,
   OauthConsentRoute: OauthConsentRoute,
+  SystemsSystemRoute: SystemsSystemRoute,
   NutritionIndexRoute: NutritionIndexRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
 }
