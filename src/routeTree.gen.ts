@@ -49,6 +49,8 @@ import { Route as AuthenticatedHubHealthRouteImport } from './routes/_authentica
 import { Route as AuthenticatedHubSavedRouteImport } from './routes/_authenticated/hub.saved'
 import { Route as NutritionGeneralKnowledgeIndexRouteImport } from './routes/nutrition.general-knowledge.index'
 import { Route as NutritionGeneralKnowledgeDailyIntakeRouteImport } from './routes/nutrition.general-knowledge.daily-intake'
+import { Route as TherapeuticsByDiseaseSlugIndexRouteImport } from './routes/therapeutics-by-disease.$slug.index'
+import { Route as TherapeuticsByDiseaseSlugTypeRouteImport } from './routes/therapeutics-by-disease.$slug.$type'
 import { Route as NutritionGeneralKnowledgeDailyIntakeIndexRouteImport } from './routes/nutrition.general-knowledge.daily-intake.index'
 import { Route as NutritionGeneralKnowledgeDailyIntakeNutrientRouteImport } from './routes/nutrition.general-knowledge.daily-intake.$nutrient'
 
@@ -261,6 +263,18 @@ const NutritionGeneralKnowledgeDailyIntakeRoute =
     path: '/daily-intake',
     getParentRoute: () => NutritionGeneralKnowledgeRoute,
   } as any)
+const TherapeuticsByDiseaseSlugIndexRoute =
+  TherapeuticsByDiseaseSlugIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => TherapeuticsByDiseaseSlugRoute,
+  } as any)
+const TherapeuticsByDiseaseSlugTypeRoute =
+  TherapeuticsByDiseaseSlugTypeRouteImport.update({
+    id: '/$type',
+    path: '/$type',
+    getParentRoute: () => TherapeuticsByDiseaseSlugRoute,
+  } as any)
 const NutritionGeneralKnowledgeDailyIntakeIndexRoute =
   NutritionGeneralKnowledgeDailyIntakeIndexRouteImport.update({
     id: '/',
@@ -300,7 +314,7 @@ export interface FileRoutesByFullPath {
   '/nutrition/recipes': typeof NutritionRecipesRoute
   '/oauth/consent': typeof OauthConsentRoute
   '/systems/$system': typeof SystemsSystemRoute
-  '/therapeutics-by-disease/$slug': typeof TherapeuticsByDiseaseSlugRoute
+  '/therapeutics-by-disease/$slug': typeof TherapeuticsByDiseaseSlugRouteWithChildren
   '/topics/$slug': typeof TopicsSlugRoute
   '/consumer-guide/': typeof ConsumerGuideIndexRoute
   '/daily-intake/': typeof DailyIntakeIndexRoute
@@ -312,8 +326,10 @@ export interface FileRoutesByFullPath {
   '/hub/health': typeof AuthenticatedHubHealthRoute
   '/hub/saved': typeof AuthenticatedHubSavedRoute
   '/nutrition/general-knowledge/daily-intake': typeof NutritionGeneralKnowledgeDailyIntakeRouteWithChildren
+  '/therapeutics-by-disease/$slug/$type': typeof TherapeuticsByDiseaseSlugTypeRoute
   '/hub/': typeof AuthenticatedHubIndexRoute
   '/nutrition/general-knowledge/': typeof NutritionGeneralKnowledgeIndexRoute
+  '/therapeutics-by-disease/$slug/': typeof TherapeuticsByDiseaseSlugIndexRoute
   '/nutrition/general-knowledge/daily-intake/$nutrient': typeof NutritionGeneralKnowledgeDailyIntakeNutrientRoute
   '/nutrition/general-knowledge/daily-intake/': typeof NutritionGeneralKnowledgeDailyIntakeIndexRoute
 }
@@ -339,7 +355,6 @@ export interface FileRoutesByTo {
   '/nutrition/recipes': typeof NutritionRecipesRoute
   '/oauth/consent': typeof OauthConsentRoute
   '/systems/$system': typeof SystemsSystemRoute
-  '/therapeutics-by-disease/$slug': typeof TherapeuticsByDiseaseSlugRoute
   '/topics/$slug': typeof TopicsSlugRoute
   '/consumer-guide': typeof ConsumerGuideIndexRoute
   '/daily-intake': typeof DailyIntakeIndexRoute
@@ -350,8 +365,10 @@ export interface FileRoutesByTo {
   '/hub/admin': typeof AuthenticatedHubAdminRoute
   '/hub/health': typeof AuthenticatedHubHealthRoute
   '/hub/saved': typeof AuthenticatedHubSavedRoute
+  '/therapeutics-by-disease/$slug/$type': typeof TherapeuticsByDiseaseSlugTypeRoute
   '/hub': typeof AuthenticatedHubIndexRoute
   '/nutrition/general-knowledge': typeof NutritionGeneralKnowledgeIndexRoute
+  '/therapeutics-by-disease/$slug': typeof TherapeuticsByDiseaseSlugIndexRoute
   '/nutrition/general-knowledge/daily-intake/$nutrient': typeof NutritionGeneralKnowledgeDailyIntakeNutrientRoute
   '/nutrition/general-knowledge/daily-intake': typeof NutritionGeneralKnowledgeDailyIntakeIndexRoute
 }
@@ -383,7 +400,7 @@ export interface FileRoutesById {
   '/nutrition/recipes': typeof NutritionRecipesRoute
   '/oauth/consent': typeof OauthConsentRoute
   '/systems/$system': typeof SystemsSystemRoute
-  '/therapeutics-by-disease/$slug': typeof TherapeuticsByDiseaseSlugRoute
+  '/therapeutics-by-disease/$slug': typeof TherapeuticsByDiseaseSlugRouteWithChildren
   '/topics/$slug': typeof TopicsSlugRoute
   '/consumer-guide/': typeof ConsumerGuideIndexRoute
   '/daily-intake/': typeof DailyIntakeIndexRoute
@@ -395,8 +412,10 @@ export interface FileRoutesById {
   '/_authenticated/hub/health': typeof AuthenticatedHubHealthRoute
   '/_authenticated/hub/saved': typeof AuthenticatedHubSavedRoute
   '/nutrition/general-knowledge/daily-intake': typeof NutritionGeneralKnowledgeDailyIntakeRouteWithChildren
+  '/therapeutics-by-disease/$slug/$type': typeof TherapeuticsByDiseaseSlugTypeRoute
   '/_authenticated/hub/': typeof AuthenticatedHubIndexRoute
   '/nutrition/general-knowledge/': typeof NutritionGeneralKnowledgeIndexRoute
+  '/therapeutics-by-disease/$slug/': typeof TherapeuticsByDiseaseSlugIndexRoute
   '/nutrition/general-knowledge/daily-intake/$nutrient': typeof NutritionGeneralKnowledgeDailyIntakeNutrientRoute
   '/nutrition/general-knowledge/daily-intake/': typeof NutritionGeneralKnowledgeDailyIntakeIndexRoute
 }
@@ -440,8 +459,10 @@ export interface FileRouteTypes {
     | '/hub/health'
     | '/hub/saved'
     | '/nutrition/general-knowledge/daily-intake'
+    | '/therapeutics-by-disease/$slug/$type'
     | '/hub/'
     | '/nutrition/general-knowledge/'
+    | '/therapeutics-by-disease/$slug/'
     | '/nutrition/general-knowledge/daily-intake/$nutrient'
     | '/nutrition/general-knowledge/daily-intake/'
   fileRoutesByTo: FileRoutesByTo
@@ -467,7 +488,6 @@ export interface FileRouteTypes {
     | '/nutrition/recipes'
     | '/oauth/consent'
     | '/systems/$system'
-    | '/therapeutics-by-disease/$slug'
     | '/topics/$slug'
     | '/consumer-guide'
     | '/daily-intake'
@@ -478,8 +498,10 @@ export interface FileRouteTypes {
     | '/hub/admin'
     | '/hub/health'
     | '/hub/saved'
+    | '/therapeutics-by-disease/$slug/$type'
     | '/hub'
     | '/nutrition/general-knowledge'
+    | '/therapeutics-by-disease/$slug'
     | '/nutrition/general-knowledge/daily-intake/$nutrient'
     | '/nutrition/general-knowledge/daily-intake'
   id:
@@ -522,8 +544,10 @@ export interface FileRouteTypes {
     | '/_authenticated/hub/health'
     | '/_authenticated/hub/saved'
     | '/nutrition/general-knowledge/daily-intake'
+    | '/therapeutics-by-disease/$slug/$type'
     | '/_authenticated/hub/'
     | '/nutrition/general-knowledge/'
+    | '/therapeutics-by-disease/$slug/'
     | '/nutrition/general-knowledge/daily-intake/$nutrient'
     | '/nutrition/general-knowledge/daily-intake/'
   fileRoutesById: FileRoutesById
@@ -839,6 +863,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NutritionGeneralKnowledgeDailyIntakeRouteImport
       parentRoute: typeof NutritionGeneralKnowledgeRoute
     }
+    '/therapeutics-by-disease/$slug/': {
+      id: '/therapeutics-by-disease/$slug/'
+      path: '/'
+      fullPath: '/therapeutics-by-disease/$slug/'
+      preLoaderRoute: typeof TherapeuticsByDiseaseSlugIndexRouteImport
+      parentRoute: typeof TherapeuticsByDiseaseSlugRoute
+    }
+    '/therapeutics-by-disease/$slug/$type': {
+      id: '/therapeutics-by-disease/$slug/$type'
+      path: '/$type'
+      fullPath: '/therapeutics-by-disease/$slug/$type'
+      preLoaderRoute: typeof TherapeuticsByDiseaseSlugTypeRouteImport
+      parentRoute: typeof TherapeuticsByDiseaseSlugRoute
+    }
     '/nutrition/general-knowledge/daily-intake/': {
       id: '/nutrition/general-knowledge/daily-intake/'
       path: '/'
@@ -911,13 +949,29 @@ const DiseasesRouteWithChildren = DiseasesRoute._addFileChildren(
   DiseasesRouteChildren,
 )
 
+interface TherapeuticsByDiseaseSlugRouteChildren {
+  TherapeuticsByDiseaseSlugTypeRoute: typeof TherapeuticsByDiseaseSlugTypeRoute
+  TherapeuticsByDiseaseSlugIndexRoute: typeof TherapeuticsByDiseaseSlugIndexRoute
+}
+
+const TherapeuticsByDiseaseSlugRouteChildren: TherapeuticsByDiseaseSlugRouteChildren =
+  {
+    TherapeuticsByDiseaseSlugTypeRoute: TherapeuticsByDiseaseSlugTypeRoute,
+    TherapeuticsByDiseaseSlugIndexRoute: TherapeuticsByDiseaseSlugIndexRoute,
+  }
+
+const TherapeuticsByDiseaseSlugRouteWithChildren =
+  TherapeuticsByDiseaseSlugRoute._addFileChildren(
+    TherapeuticsByDiseaseSlugRouteChildren,
+  )
+
 interface TherapeuticsByDiseaseRouteChildren {
-  TherapeuticsByDiseaseSlugRoute: typeof TherapeuticsByDiseaseSlugRoute
+  TherapeuticsByDiseaseSlugRoute: typeof TherapeuticsByDiseaseSlugRouteWithChildren
   TherapeuticsByDiseaseIndexRoute: typeof TherapeuticsByDiseaseIndexRoute
 }
 
 const TherapeuticsByDiseaseRouteChildren: TherapeuticsByDiseaseRouteChildren = {
-  TherapeuticsByDiseaseSlugRoute: TherapeuticsByDiseaseSlugRoute,
+  TherapeuticsByDiseaseSlugRoute: TherapeuticsByDiseaseSlugRouteWithChildren,
   TherapeuticsByDiseaseIndexRoute: TherapeuticsByDiseaseIndexRoute,
 }
 

@@ -39,3 +39,14 @@ export const CONDITIONS = [...NAMES]
   .map((name) => ({ name, slug: slugify(name) }));
 
 export const conditionBySlug = (slug: string) => CONDITIONS.find((c) => c.slug === slug) ?? null;
+
+/** The subpages every condition has, at /therapeutics-by-disease/{condition}/{slug}. */
+export const THERAPY_TYPES = [
+  { slug: "pharmaceuticals", name: "Pharmaceuticals" },
+  { slug: "nutritional", name: "Nutritional" },
+  { slug: "herbal", name: "Herbal" },
+  { slug: "holistic", name: "Holistic" },
+] as const;
+
+export const therapyTypeBySlug = (slug: string) =>
+  THERAPY_TYPES.find((t) => t.slug === slug) ?? null;
