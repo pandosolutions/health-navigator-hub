@@ -10,6 +10,7 @@ const NAV = [
   { to: "/diseases", label: "Diseases" },
   { to: "/bps-profile", label: "BPS Profile" },
   { to: "/nutrition", label: "Nutrition" },
+  { to: "/consumer-guide", label: "Consumer Guide" },
 ] as const;
 
 export function SiteHeader() {
