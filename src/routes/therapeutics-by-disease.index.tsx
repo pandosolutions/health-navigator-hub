@@ -25,18 +25,18 @@ function TherapeuticsByDisease() {
       <h1 className="text-5xl font-semibold leading-tight md:text-6xl">
         Therapeutics by Disease
       </h1>
-      <ul className="mt-16 grid gap-x-10 sm:grid-cols-2">
+      <ul className="mt-16 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
         {CONDITIONS.map((c) => (
-          <li key={c.slug} className="border-t border-[color:var(--color-hairline)]">
+          <li key={c.slug}>
             <Link
               to="/therapeutics-by-disease/$slug"
               params={{ slug: c.slug }}
-              className="flex items-baseline justify-between gap-6 py-6 text-xl font-medium transition-colors active:bg-white/[0.03] [@media(hover:hover)]:hover:bg-white/[0.02]"
+              className="group flex h-full min-h-40 flex-col justify-between rounded-sm border border-[color:var(--color-hairline)] p-6 transition-colors [@media(hover:hover)]:hover:border-foreground active:border-foreground"
             >
-              {c.name}
-              <span className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+              <div className="text-2xl font-medium">{c.name}</div>
+              <div className="mt-8 text-[11px] uppercase tracking-[0.2em] text-muted-foreground [@media(hover:hover)]:group-hover:text-foreground group-active:text-foreground">
                 Open →
-              </span>
+              </div>
             </Link>
           </li>
         ))}
