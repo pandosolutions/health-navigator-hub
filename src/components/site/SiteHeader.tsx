@@ -6,10 +6,10 @@ import moringaLogo from "@/assets/moringa-logo.png";
 
 const NAV = [
   { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
   { to: "/diseases", label: "Diseases" },
   { to: "/bps-profile", label: "BPS Profile" },
   { to: "/nutrition", label: "Nutrition" },
-  { to: "/about", label: "About" },
 ] as const;
 
 export function SiteHeader() {
