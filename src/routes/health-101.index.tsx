@@ -53,7 +53,40 @@ function Health101() {
         </Link>
       </section>
 
-      <p className="mt-8 max-w-2xl text-xs leading-relaxed text-muted-foreground">
+      <section className="mt-20">
+        <div className="border-b border-[color:var(--color-hairline)] pb-6">
+          <p className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+            Research &amp; commentary
+          </p>
+          <h2 className="mt-3 text-3xl font-semibold md:text-4xl">Journals</h2>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            Perspectives on health science, clinical measurement, research quality,
+            and the interpretation of evidence.
+          </p>
+        </div>
+
+        <Link
+          to="/health-101/journals/misleading-labs-when-endpoints-misrepresent-health"
+          className="group flex flex-wrap items-center justify-between gap-8 border-b border-[color:var(--color-hairline)] py-8 transition-colors [@media(hover:hover)]:hover:bg-white/[0.02] active:bg-white/[0.03]"
+        >
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
+              Journal entry
+            </p>
+            <h3 className="mt-3 max-w-3xl text-2xl font-medium leading-snug md:text-3xl">
+              Misleading Labs: When Endpoints Misrepresent Health
+            </h3>
+            <p className="mt-3 text-sm text-muted-foreground">
+              Content forthcoming.
+            </p>
+          </div>
+          <span className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground transition-colors [@media(hover:hover)]:group-hover:text-foreground">
+            Read entry →
+          </span>
+        </Link>
+      </section>
+
+      <p className="mt-10 max-w-2xl text-xs leading-relaxed text-muted-foreground">
         Health 101 is an educational resource. It is not a diagnostic service and
         does not replace individualized medical advice.
       </p>
