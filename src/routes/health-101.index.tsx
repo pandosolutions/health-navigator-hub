@@ -53,6 +53,27 @@ function Health101() {
         </Link>
       </section>
 
+      <section className="border-b border-[color:var(--color-hairline)]">
+        <Link
+          to="/health-101/nutrition"
+          className="group flex flex-wrap items-center justify-between gap-8 border-b border-[color:var(--color-hairline)] py-10 transition-colors [@media(hover:hover)]:hover:bg-white/[0.02] active:bg-white/[0.03]"
+        >
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
+              Nutrition science
+            </p>
+            <h2 className="mt-3 text-3xl font-medium md:text-4xl">Nutrition</h2>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
+              Explore nutrition fundamentals, daily nutrient intake references,
+              recipes, and ingredient information.
+            </p>
+          </div>
+          <span className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground transition-colors [@media(hover:hover)]:group-hover:text-foreground">
+            Explore nutrition →
+          </span>
+        </Link>
+      </section>
+
       <section className="mt-20">
         <div className="border-b border-[color:var(--color-hairline)] pb-6">
           <p className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
