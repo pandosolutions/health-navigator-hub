@@ -9,7 +9,6 @@ const NAV = [
   { to: "/about", label: "About" },
   { to: "/diseases", label: "Diseases" },
   { to: "/bps-profile", label: "BPS Profile" },
-  { to: "/nutrition", label: "Nutrition" },
   { to: "/health-101", label: "Health 101" },
   { to: "/consumer-guide", label: "Consumer Guide" },
 ] as const;
