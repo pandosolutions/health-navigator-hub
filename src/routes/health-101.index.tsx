@@ -1,0 +1,62 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+
+export const Route = createFileRoute("/health-101/")({
+  head: () => ({
+    meta: [
+      { title: "Health 101 — Moringa Therapeutics" },
+      {
+        name: "description",
+        content: "Accessible foundations of human health, body systems, and clinical laboratory testing.",
+      },
+      { property: "og:title", content: "Health 101 — Moringa Therapeutics" },
+      {
+        property: "og:description",
+        content: "Accessible foundations of human health, body systems, and clinical laboratory testing.",
+      },
+    ],
+  }),
+  component: Health101,
+});
+
+function Health101() {
+  return (
+    <main className="mx-auto max-w-6xl px-6 py-24 lg:px-10 lg:py-32">
+      <p className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+        Moringa Therapeutics / Health 101
+      </p>
+      <h1 className="mt-6 max-w-4xl text-5xl font-semibold leading-tight md:text-6xl">
+        Understanding the foundations of health.
+      </h1>
+      <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground">
+        A practical starting point for learning how the body works, how health is
+        measured, and how clinical information fits into a broader picture of well-being.
+      </p>
+
+      <section className="mt-16 border-t border-[color:var(--color-hairline)]">
+        <Link
+          to="/health-101/labs"
+          className="group flex flex-wrap items-center justify-between gap-8 border-b border-[color:var(--color-hairline)] py-10 transition-colors [@media(hover:hover)]:hover:bg-white/[0.02] active:bg-white/[0.03]"
+        >
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
+              Clinical measurements
+            </p>
+            <h2 className="mt-3 text-3xl font-medium md:text-4xl">Labs</h2>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
+              Explore laboratory panels, biomarkers, and the systems or functions
+              they help assess.
+            </p>
+          </div>
+          <span className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground transition-colors [@media(hover:hover)]:group-hover:text-foreground">
+            Explore labs →
+          </span>
+        </Link>
+      </section>
+
+      <p className="mt-8 max-w-2xl text-xs leading-relaxed text-muted-foreground">
+        Health 101 is an educational resource. It is not a diagnostic service and
+        does not replace individualized medical advice.
+      </p>
+    </main>
+  );
+}
