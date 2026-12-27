@@ -10,6 +10,7 @@ const NAV = [
   { to: "/diseases", label: "Diseases" },
   { to: "/bps-profile", label: "BPS Profile" },
   { to: "/nutrition", label: "Nutrition" },
+  { to: "/health-101", label: "Health 101" },
   { to: "/consumer-guide", label: "Consumer Guide" },
 ] as const;
 
@@ -78,6 +79,7 @@ export function SiteHeader() {
           className="md:hidden text-[13px] tracking-wide"
           onClick={() => setOpen((v) => !v)}
           aria-label="Toggle menu"
+          aria-expanded={open}
         >
           {open ? "Close" : "Menu"}
         </button>
